@@ -14,3 +14,9 @@ GET /api/events opens a server-sent event stream. POST /api/events emits a pulse
 For a local isolation test, run npm start -- -p 3001 in another terminal alongside port 3000. Events stay on their originating server.
 
 Public demo endpoints have no authentication or rate limits. Close idle tabs to stop recurring requests. Use shared pub/sub for cross-instance delivery.
+
+## Stress test
+
+Click Run 100 requests. The browser starts all fetches together but may queue network traffic. One run does not guarantee multiple server instances.
+
+After requests settle (30-second timeout per request), the tab waits three seconds for late events. Delivery is the share of successful responses matched to this tab's stream by instance and sequence. Failed requests are counted separately. Reconnect gaps or slow streams can also cause misses. The live feed shows only the latest 20 pulses from all senders.
